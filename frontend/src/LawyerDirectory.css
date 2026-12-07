@@ -1,0 +1,31 @@
+.lawyer-directory{max-width:1100px;margin:0 auto;padding:32px 20px;color:var(--text,#202124)}
+.lawyer-directory__header{margin-bottom:24px}
+.lawyer-directory__eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700}
+.lawyer-directory__header h1{font-size:clamp(28px,4vw,40px);margin:8px 0}
+.lawyer-directory__filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end;padding:18px;border:1px solid #ddd;border-radius:14px;margin-bottom:24px}
+.lawyer-directory__filters label{display:grid;gap:6px;font-size:14px}
+.lawyer-directory input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bbb;border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}
+.lawyer-directory button{padding:11px 16px;border:0;border-radius:8px;cursor:pointer;font:inherit;background:var(--primary,#243b53);color:#fff}
+.lawyer-directory button:disabled{opacity:.6;cursor:not-allowed}
+.lawyer-directory__filter-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lawyer-directory .lawyer-directory__secondary-button{background:transparent;color:inherit;border:1px solid #aaa}
+.lawyer-directory__list-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.lawyer-directory__list-heading h2{font-size:22px;margin:0}
+.lawyer-directory__count{margin:0;color:var(--muted,#666)}
+.lawyer-directory__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lawyer-card,.lawyer-directory__profile{border:1px solid #ddd;border-radius:14px;padding:18px;background:var(--card,#fff)}
+.lawyer-card h3,.lawyer-directory__profile h2{margin-top:0;font-size:20px}
+.lawyer-card p{line-height:1.5}
+.lawyer-card__location{font-weight:500}
+.lawyer-card__status{text-transform:capitalize;font-size:13px;color:var(--muted,#666)}
+.lawyer-directory__error{color:#b42318}
+.lawyer-directory__message{padding:18px 0}
+.lawyer-directory__empty{padding:24px;border:1px dashed #aaa;border-radius:14px;margin-top:12px}
+.lawyer-directory__empty h3{margin-top:0}
+.lawyer-directory__load-more{display:flex;justify-content:center;margin:24px 0}
+.lawyer-directory__profile{margin-top:24px}
+.lawyer-directory__profile p{line-height:1.55}
+.lawyer-directory__profile small{display:block;margin-top:14px;color:var(--muted,#666);line-height:1.5}
+.lawyer-directory__profile-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lawyer-directory__profile-heading h2{margin-bottom:8px}
+@media(max-width:600px){.lawyer-directory{padding:24px 14px}.lawyer-directory__filter-actions{width:100%}.lawyer-directory__filter-actions button{flex:1}}

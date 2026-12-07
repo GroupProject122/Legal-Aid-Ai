@@ -85,7 +85,7 @@ import { AccountMenu, AuthForm, signInHref, useAuth } from './auth.jsx';
 
 // Template sandbox: an isolated copy of the Home page at #/sample-home (see src/sample/).
 import { SampleHomePage } from './sample/SampleHomePage.jsx';
-
+import LawyerDirectory from './LawyerDirectory.jsx';
 const navItems = [
   { label: 'Home', icon: Home, page: 'home', href: '#/' },
   { label: 'Ask Question', icon: MessageCircle, page: 'ask', href: '#/ask' },
@@ -98,6 +98,7 @@ const navItems = [
   { label: 'Check a Message', icon: ScanSearch, page: 'scam-check', href: '#/scam-check' },
   { label: 'Free Legal Aid Check', icon: HandHelping, page: 'legal-aid', href: '#/legal-aid' },
   { label: 'Helplines', icon: Phone, page: 'helplines', href: '#/helplines' },
+  { label: 'Find a Lawyer', icon: Scale, page: 'lawyers', href: '#/lawyers' },
   { label: 'About Us', icon: CircleHelp, page: 'about', href: '#/about' }
 ];
 
@@ -5279,6 +5280,42 @@ function useDemoDeployment() {
   return demo;
 }
 
+function LegalContentReviewNotice() {
+  return (
+    <aside
+      role="note"
+      aria-label="Legal content review notice"
+      style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: '10px',
+        margin: '16px 24px 0',
+        padding: '12px 16px',
+        border: '1px solid #d7e5f5',
+        borderLeft: '4px solid #315f91',
+        borderRadius: '8px',
+        background: '#f3f7fc',
+        color: '#334155',
+        fontSize: '13px',
+        lineHeight: 1.55
+      }}
+    >
+      <ShieldCheck size={19} strokeWidth={1.8} aria-hidden="true" style={{ flexShrink: 0, marginTop: '1px', color: '#315f91' }} />
+      <div>
+        <strong style={{ display: 'block', marginBottom: '3px', color: '#23466d' }}>
+          Legal Content Review
+        </strong>
+        <span>
+          The legal information and resources published on this website have been
+          reviewed by a legal professional. AI-generated chatbot responses are
+          provided for general information and are not individually reviewed or
+          approved by a lawyer.
+        </span>
+      </div>
+    </aside>
+  );
+}
+
 export default function App() {
   const { user, status: authStatus } = useAuth();
   const demoDeployment = useDemoDeployment();
@@ -5331,8 +5368,10 @@ export default function App() {
                     : routeSegments[0] === 'scam-check'
                       ? 'scam-check'
                       : routeSegments[0] === 'legal-aid'
-                        ? 'legal-aid'
-                        : 'home';
+                       ? 'legal-aid'
+                         : routeSegments[0] === 'lawyers'
+                           ? 'lawyers'
+                            : 'home';
   // Opening a saved case (#/ask?case=...) needs its owner signed in; asking a new question does not.
   const needsAccount = ['cases', 'documents', 'summarize'].includes(activePage) || (activePage === 'ask' && Boolean(initialCaseId));
   const pageToRender = renderPage({
@@ -5367,6 +5406,7 @@ export default function App() {
       />
       <main className={`main-panel ${activePage}-page-panel`}>
         {demoDeployment ? <p className="demo-banner" role="note">{DEMO_BANNER_TEXT}</p> : null}
+        <LegalContentReviewNotice />
         {pageToRender}
       </main>
     </div>
@@ -5392,6 +5432,7 @@ function renderPage({ activePage, needsAccount, authStatus, user, routeSegments,
       {activePage === 'helplines' && <Helplines />}
       {activePage === 'scam-check' && <ScamCheck />}
       {activePage === 'legal-aid' && <LegalAidCheck />}
+      {activePage === 'lawyers' && <LawyerDirectory />}
       {activePage === 'home' && <HomePage />}
       {activePage === 'sample-home' && <SampleHomePage shared={sampleHomeShared} />}
     </>
