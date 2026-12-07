@@ -35,6 +35,8 @@ import legal_aid_eligibility
 import rate_limit
 import schemes_matcher
 import legal_education
+from lawyer_directory.router import router as lawyer_directory_router
+from lawyer_directory import db as lawyer_directory_db
 import query_normalizer
 import scam_checker
 import voice_transcription
@@ -62,6 +64,7 @@ logger = logging.getLogger("legal_aid_ai.api")
 async def lifespan(_app: FastAPI):
     document_store.init_db()
     auth.init_db()
+    lawyer_directory_db.init_db()
     # Cases/documents saved before accounts existed have no owner -- give them to the admin
     # account rather than leaving them unreachable (nothing is deleted).
     auth.claim_unowned_data()
@@ -99,6 +102,7 @@ app.add_middleware(
 )
 
 app.include_router(complaint_drafter_router.router)
+app.include_router(lawyer_directory_router)
 rate_limit.install(app)
 
 
